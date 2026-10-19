@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="TBT Capital Ltd. invests in real estate in Greece and the United States and builds apps and websites: Keel, Plusi and MyTripsLife.">
+<title>TBT Capital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@500;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&display=swap">
+<style>
+/* Layout: a deep Aegean-blue hero carrying one drawn route (USA – Greece – Israel), then wide editorial "spreads":
+   products as alternating image/text rows, property as two oversized currency marks, company details as a ledger. Left-aligned throughout. */
+:root{
+  --sea:#13296b;        /* Aegean night: hero ground */
+  --sea-2:#1c3a8f;
+  --foam:#eef2fb;       /* text on the sea */
+  --sand:#f0b84a;       /* the route, and nothing else */
+  --ground:#f5f6f3;     /* limestone */
+  --paper:#ffffff;
+  --ink:#16202e;
+  --mute:#5b6676;
+  --line:#dcdfe3;
+  --olive:#5f6b2e;
+  --display:"Gloock","Frank Ruhl Libre",Georgia,serif;
+  --body:"Hanken Grotesk","IBM Plex Sans Hebrew","Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ground:#0d1320;--paper:#131b2b;--ink:#e9edf4;--mute:#9aa5b6;--line:#253046;--olive:#b7c27e;--sea:#0f2058;--sea-2:#18307a;color-scheme:dark}}
+:root[data-theme="dark"]{--ground:#0d1320;--paper:#131b2b;--ink:#e9edf4;--mute:#9aa5b6;--line:#253046;--olive:#b7c27e;--sea:#0f2058;--sea-2:#18307a;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font:400 18px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sand);outline-offset:3px;border-radius:4px}
+html[data-lang=he] .en,html[data-lang=en] .he{display:none!important}
+html[data-lang=he] body{direction:rtl}
+html[data-lang=he] h1,html[data-lang=he] h2,html[data-lang=he] h3{font-family:"Frank Ruhl Libre",var(--display);font-weight:700}
+
+/* ---------- hero ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sea)}
+.hero{background:radial-gradient(120% 90% at 85% 0%,var(--sea-2),var(--sea) 60%);color:var(--foam);overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px}
+.mark{font:400 26px/1 var(--display);text-decoration:none;color:var(--foam);letter-spacing:-.01em}
+.top nav{display:flex;align-items:center;gap:26px;font-size:15px}
+.top nav a{text-decoration:none;color:color-mix(in srgb,var(--foam) 75%,transparent)}
+.top nav a:hover{color:var(--foam)}
+.lang{background:none;border:1px solid color-mix(in srgb,var(--foam) 35%,transparent);color:var(--foam);border-radius:999px;padding:7px 13px;font:500 13px/1 var(--body);cursor:pointer}
+@media (max-width:720px){.top nav a{display:none}}
+
+.hero-copy{padding-block:72px 8px;max-width:900px}
+.hero h1{font-size:clamp(46px,8.2vw,112px);line-height:.98}
+.hero .lead{margin-top:28px;font-size:20px;line-height:1.55;max-width:46ch;color:color-mix(in srgb,var(--foam) 82%,transparent)}
+.route{position:relative;height:300px;margin-top:24px}
+.route canvas{position:absolute;inset:0;width:100%;height:100%}
+.stops{position:absolute;inset:auto 0 26px;display:grid;grid-template-columns:1fr 1fr;gap:16px;direction:ltr}
+.stop{font-size:15px;line-height:1.35;color:color-mix(in srgb,var(--foam) 80%,transparent)}
+.stop b{display:block;font:400 22px/1.15 var(--display);color:var(--foam);margin-bottom:4px}
+.stop:nth-child(2){text-align:right}
+@media (max-width:640px){.route{height:340px}.stops{grid-template-columns:1fr;gap:10px;inset:auto 0 20px}.stop,.stop:nth-child(2){text-align:left}}
+
+/* ---------- section scaffolding ---------- */
+section{padding-block:104px}
+.intro{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:end;margin-bottom:64px}
+.intro h2{font-size:clamp(38px,5vw,64px);line-height:1.02}
+.intro p{color:var(--mute);font-size:19px;max-width:52ch}
+@media (max-width:860px){.intro{grid-template-columns:1fr;gap:18px}section{padding-block:72px}}
+
+/* ---------- products: alternating spreads ---------- */
+.spread{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding-block:44px;border-top:1px solid var(--line)}
+.spread:nth-of-type(even) .art{order:2}
+.art{aspect-ratio:4/3;border-radius:28px;position:relative;overflow:hidden;max-width:100%}
+.copy{min-width:0}
+.copy h3{font-size:clamp(40px,4.6vw,60px);line-height:1}
+.copy .kind{font-size:15px;color:var(--mute);margin-bottom:14px}
+.copy p.desc{margin-top:18px;max-width:44ch;color:var(--mute)}
+.facts{margin:26px 0 0;display:grid;grid-template-columns:max-content 1fr;gap:8px 22px;font-size:16px}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0;font-weight:500;min-width:0;overflow-wrap:anywhere}
+.facts a{text-decoration-thickness:1px;text-underline-offset:3px}
+@media (max-width:860px){.spread{grid-template-columns:1fr;gap:28px}.spread:nth-of-type(even) .art{order:0}}
+
+/* Keel: the app's own glass-and-coral look */
+.a-keel{background:radial-gradient(70% 60% at 15% 10%,#4fb8ff55,transparent 70%),radial-gradient(60% 60% at 90% 100%,#cc94ff33,transparent 70%),linear-gradient(#141729,#08090f)}
+.phone{position:absolute;left:50%;top:12%;transform:translateX(-50%);width:44%;min-width:170px;aspect-ratio:9/16.5;border-radius:30px;background:#0c0e18;border:6px solid #1f2233;box-shadow:0 30px 60px #0008;padding:18px 14px;color:#fff;font-family:var(--body);direction:ltr}
+.phone .t{font-size:13px;color:#ffffff90}
+.phone .ring{margin:14px auto 0;width:68%;aspect-ratio:1;border-radius:50%;background:conic-gradient(#ff7352 0 64%,#ffffff18 64% 100%);display:grid;place-items:center}
+.phone .ring div{width:80%;aspect-ratio:1;border-radius:50%;background:#0c0e18;display:grid;place-items:center;text-align:center;font-weight:700;font-size:clamp(16px,2vw,22px);line-height:1.05}
+.phone .ring small{display:block;font-weight:500;font-size:10px;color:#ffffff90}
+.phone .bars{display:grid;gap:7px;margin-top:16px}
+.phone .bar{height:6px;border-radius:9px;background:#ffffff14;overflow:hidden}
+.phone .bar i{display:block;height:100%;border-radius:9px}
+
+/* Plusi: squared paper and a sum */
+.a-plusi{background-color:#fff7e6;background-image:linear-gradient(#e9dcc0 1px,transparent 1px),linear-gradient(90deg,#e9dcc0 1px,transparent 1px);background-size:28px 28px;display:grid;place-items:center}
+.sum{font:400 clamp(54px,8vw,104px)/1 var(--display);color:#1d2a52;display:flex;gap:.28em;align-items:center;direction:ltr}
+.sum .ans{color:#d0482c;border-bottom:4px solid #d0482c;min-width:1.3em;text-align:center}
+.a-plusi .tag{position:absolute;left:24px;bottom:22px;font:600 15px/1 var(--body);color:#1d2a52;direction:ltr}
+
+/* MyTripsLife: a route on a pale chart */
+.a-trip{background:linear-gradient(170deg,#dceaf3,#f3efe4)}
+.a-trip canvas{position:absolute;inset:0;width:100%;height:100%}
+
+/* ---------- property ---------- */
+.property{background:var(--paper);border-block:1px solid var(--line)}
+.markets{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.market{padding:8px 48px 8px 0;position:relative;min-width:0}
+.market+.market{padding:8px 0 8px 48px;border-left:1px solid var(--line)}
+html[data-lang=he] .market{padding:8px 0 8px 48px}
+html[data-lang=he] .market+.market{padding:8px 48px 8px 0;border-left:0;border-right:1px solid var(--line)}
+.glyph{font:400 clamp(150px,20vw,260px)/.8 var(--display);color:transparent;-webkit-text-stroke:1.5px var(--olive);display:block;margin-bottom:22px}
+.market h3{font-size:clamp(34px,4vw,48px)}
+.market p{color:var(--mute);margin-top:10px;max-width:38ch}
+.disclaimer{margin-top:56px;font-size:14px;color:var(--mute);max-width:80ch}
+@media (max-width:760px){.markets{grid-template-columns:1fr;gap:48px}.market,.market+.market,html[data-lang=he] .market,html[data-lang=he] .market+.market{padding:0;border:0}}
+
+/* ---------- company ---------- */
+.company{display:grid;grid-template-columns:5fr 7fr;gap:48px}
+.company h2{font-size:clamp(38px,5vw,64px);line-height:1.02}
+.company .sub{color:var(--mute);margin-top:16px;max-width:36ch}
+.ledger{margin:0;display:grid;grid-template-columns:minmax(120px,max-content) 1fr auto;border-top:1px solid var(--ink)}
+.ledger>div{display:contents}
+.ledger dt,.ledger dd{padding-block:18px;border-bottom:1px solid var(--line);margin:0}
+.ledger dt{color:var(--mute);font-size:16px;padding-inline-end:24px}
+.ledger dd{font-size:18px;font-weight:500;min-width:0;overflow-wrap:anywhere}
+.ledger .act{text-align:end;padding-inline-start:12px}
+.copy-btn{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 12px;font:500 13px/1 var(--body);cursor:pointer}
+.copy-btn:hover{border-color:var(--ink)}
+@media (max-width:860px){.company{grid-template-columns:1fr;gap:28px}}
+@media (max-width:480px){.ledger{grid-template-columns:1fr auto}.ledger dt{grid-column:1/-1;padding-bottom:0;border-bottom:0}}
+
+footer{padding-block:32px 48px;color:var(--mute);font-size:15px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px}
+footer a{color:var(--mute);text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+<div class="hero">
+  <div class="wrap">
+    <div class="top">
+      <a class="mark" href="#">TBT Capital</a>
+      <nav>
+        <a href="#products"><span class="en">Products</span></a>
+        <a href="#property"><span class="en">Property</span></a>
+        <a href="#company"><span class="en">Contact</span></a>
+      </nav>
+    </div>
+    <div class="hero-copy">
+      <h1><span class="en">Real assets.<br>Useful software.</span></h1>
+      <p class="lead"><span class="en">TBT Capital Ltd. is an Israeli company. We hold property investments in Greece and the United States, and we design and run our own apps and websites.</span></p>
+    </div>
+    <div class="route" aria-hidden="true">
+      <canvas id="sea"></canvas>
+      <div class="stops">
+        <div class="stop"><b><span class="en">United States</span></b><span class="en">Property</span></div>
+        <div class="stop"><b><span class="en">Greece</span></b><span class="en">Property</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section id="products">
+    <div class="wrap">
+      <div class="intro">
+        <h2><span class="en">Our products</span></h2>
+        <p><span class="en">Three products, built in-house in English and Hebrew. Each one does a single job well and keeps what it knows about you to a minimum.</span></p>
+      </div>
+
+      <article class="spread" id="keel">
+        <div class="art a-keel" aria-hidden="true">
+          <div class="phone">
+            <div class="t">Today</div>
+            <div class="ring"><div>1,420<small>kcal left</small></div></div>
+            <div class="bars">
+              <div class="bar"><i style="width:72%;background:#fac759"></i></div>
+              <div class="bar"><i style="width:55%;background:#4fb8ff"></i></div>
+              <div class="bar"><i style="width:38%;background:#61f299"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="copy">
+          <p class="kind"><span class="en">iPhone app</span></p>
+          <h3>Keel</h3>
+          <p class="desc"><span class="en">A calm way to track food, water, workouts and weight. Snap a photo of a meal and Keel lists what's on the plate. Your log stays on your iPhone, with no account and no ads.</span></p>
+          <dl class="facts">
+            <dt><span class="en">Status</span></dt><dd><span class="en">Coming to the App Store</span></dd>
+            <dt><span class="en">Contact</span></dt><dd>keel@tbtcap.com</dd>
+            <dt><span class="en">Legal</span></dt><dd><a href="privacy.html"><span class="en">Privacy</span></a>, <a href="terms.html"><span class="en">Terms</span></a></dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="spread" id="plusi">
+        <div class="art a-plusi" aria-hidden="true">
+          <div class="sum"><span id="s1">7</span><span>+</span><span id="s2">8</span><span>=</span><span class="ans" id="s3">15</span></div>
+          <span class="tag">Plusi</span>
+        </div>
+        <div class="copy">
+          <p class="kind"><span class="en">Website for learning</span></p>
+          <h3>Plusi</h3>
+          <p class="desc"><span class="en">Arithmetic practice that builds confidence one sum at a time.</span></p>
+          <dl class="facts">
+            <dt><span class="en">Status</span></dt><dd><span class="en">Launching soon</span></dd>
+            <dt><span class="en">Contact</span></dt><dd>plusi@tbtcap.com</dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="spread" id="trip">
+        <div class="art a-trip" aria-hidden="true"><canvas id="trail"></canvas></div>
+        <div class="copy">
+          <p class="kind"><span class="en">Travel website and app</span></p>
+          <h3>MyTripsLife</h3>
+          <p class="desc"><span class="en">Plan trips and keep them in one place. The website is live and the app is on its way.</span></p>
+          <dl class="facts">
+            <dt><span class="en">Website</span></dt><dd><a href="https://my-trip.life" target="_blank" rel="noopener">my-trip.life</a></dd>
+            <dt><span class="en">App</span></dt><dd><span class="en">Coming soon</span></dd>
+            <dt><span class="en">Contact</span></dt><dd>trip@tbtcap.com</dd>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="property" id="property">
+    <div class="wrap">
+      <div class="intro">
+        <h2><span class="en">Property</span></h2>
+        <p><span class="en">Alongside our products, the company invests its own capital in real estate in two markets.</span></p>
+      </div>
+      <div class="markets">
+        <div class="market">
+          <span class="glyph" aria-hidden="true">€</span>
+          <h3><span class="en">Greece</span></h3>
+          <p><span class="en">Real estate investment, in euros.</span></p>
+        </div>
+        <div class="market">
+          <span class="glyph" aria-hidden="true">$</span>
+          <h3><span class="en">United States</span></h3>
+          <p><span class="en">Real estate investment, in US dollars.</span></p>
+        </div>
+      </div>
+      <p class="disclaimer"><span class="en">This page describes the company's own activity. It is not an offer to the public, investment advice or investment marketing.</span></p>
+    </div>
+  </section>
+
+  <section id="company">
+    <div class="wrap company">
+      <div>
+        <h2><span class="en">Company details</span></h2>
+        <p class="sub"><span class="en">Write to us about any of our products or the company itself.</span></p>
+      </div>
+      <dl class="ledger">
+        <div><dt><span class="en">Legal name</span></dt><dd>TBT Capital Ltd.<br><span style="color:var(--mute);font-weight:400">טיביטי קפיטל בע״מ</span></dd><dd class="act"></dd></div>
+        <div><dt><span class="en">Address</span></dt><dd><span class="en">49 HaKishor St., Holon, Israel</span></dd><dd class="act"></dd></div>
+        <div><dt><span class="en">Email</span></dt><dd>office@tbtcap.com</dd><dd class="act"><button class="copy-btn" type="button" data-copy="office@tbtcap.com"><span class="en">Copy</span></button></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><span class="en">© 2026 TBT Capital Ltd.</span></span>
+    <span><a href="privacy.html"><span class="en">Keel privacy policy</span></a> &nbsp; <a href="terms.html"><span class="en">Keel terms of use</span></a> &nbsp; <a href="cookies.html"><span class="en">Cookies</span></a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var d=document.documentElement,K="tbt-lang-v2";
+  function setLang(x){d.setAttribute("data-lang",x);d.lang=x;d.dir=x==="he"?"rtl":"ltr";requestAnimationFrame(paint)}
+  var start="en";
+
+  
+  document.querySelectorAll("[data-copy]").forEach(function(b){b.onclick=function(){
+    var t=b.getAttribute("data-copy"),en=b.querySelector(".en");
+    function ok(){en.textContent="Copied";setTimeout(function(){en.textContent="Copy"},1600)}
+    function sel(){var dd=b.parentNode.previousElementSibling,r=document.createRange();r.selectNodeContents(dd);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+    try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}
+  }});
+
+  var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* hero: one route across the sea, US -> Greece -> Israel, with a traveller that crosses once */
+  var sea=document.getElementById("sea"),t0=null,T=2400;
+  function heroPts(w,h){var y=h-118;return[[w*.06,y],[w*.94,y]]}
+  function drawSea(p){
+    var r=sea.getBoundingClientRect(),dpr=devicePixelRatio||1;if(!r.width)return;
+    sea.width=r.width*dpr;sea.height=r.height*dpr;var g=sea.getContext("2d");g.scale(dpr,dpr);
+    var w=r.width,h=r.height,cs=getComputedStyle(d),sand=cs.getPropertyValue("--sand").trim(),foam=cs.getPropertyValue("--foam").trim();
+    g.globalAlpha=.13;g.strokeStyle=foam;g.lineWidth=1;
+    for(var k=0;k<7;k++){var yy=h-40-k*30;g.beginPath();for(var x=0;x<=w;x+=12){var v=yy+Math.sin(x/90+k)*4;x?g.lineTo(x,v):g.moveTo(x,v)}g.stroke()}
+    g.globalAlpha=1;var P=heroPts(w,h);
+    function seg(a,b,lift){return function(t){var mx=(a[0]+b[0])/2,my=Math.min(a[1],b[1])-lift,u=1-t;return[u*u*a[0]+2*u*t*mx+t*t*b[0],u*u*a[1]+2*u*t*my+t*t*b[1]]}}
+    var S=[seg(P[0],P[1],150)];
+    g.setLineDash([3,9]);g.lineCap="round";g.lineWidth=2;g.strokeStyle=sand;g.beginPath();
+    S.forEach(function(f){for(var i=0;i<=60;i++){var q=f(i/60);i||f===S[0]?(i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])):g.lineTo(q[0],q[1])}});g.stroke();g.setLineDash([]);
+    P.forEach(function(q){g.beginPath();g.fillStyle=sand;g.arc(q[0],q[1],6,0,7);g.fill();g.beginPath();g.strokeStyle=sand;g.globalAlpha=.4;g.lineWidth=1;g.arc(q[0],q[1],15,0,7);g.stroke();g.globalAlpha=1});
+    if(p!=null&&p<1){var s=S[0](p);g.beginPath();g.fillStyle=sand;g.shadowColor=sand;g.shadowBlur=18;g.arc(s[0],s[1],5,0,7);g.fill();g.shadowBlur=0}
+  }
+  function tick(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/T,1);drawSea(p);if(p<1)requestAnimationFrame(tick)}
+
+  /* MyTripsLife art: a trail with pins */
+  var trail=document.getElementById("trail");
+  function drawTrail(){
+    var r=trail.getBoundingClientRect(),dpr=devicePixelRatio||1;if(!r.width)return;
+    trail.width=r.width*dpr;trail.height=r.height*dpr;var g=trail.getContext("2d");g.scale(dpr,dpr);var w=r.width,h=r.height;
+    g.strokeStyle="#c5d3dc";g.lineWidth=1;for(var i=1;i<7;i++){g.beginPath();g.moveTo(0,h*i/7);g.bezierCurveTo(w*.3,h*i/7-10,w*.7,h*i/7+10,w,h*i/7);g.stroke()}
+    var P=[[.14,.78],[.32,.46],[.5,.66],[.68,.3],[.86,.52]].map(function(q){return[q[0]*w,q[1]*h]});
+    g.strokeStyle="#1d4f8a";g.lineWidth=3;g.setLineDash([1,9]);g.lineCap="round";g.beginPath();g.moveTo(P[0][0],P[0][1]);
+    for(var j=1;j<P.length;j++){var a=P[j-1],b=P[j];g.quadraticCurveTo((a[0]+b[0])/2,Math.min(a[1],b[1])-34,b[0],b[1])}g.stroke();g.setLineDash([]);
+    P.forEach(function(q,n){var c=n===P.length-1?"#e0663f":"#1d4f8a",R=n===P.length-1?12:8;g.fillStyle=c;g.beginPath();g.arc(q[0],q[1]-R,R,Math.PI*.85,Math.PI*2.15);g.lineTo(q[0],q[1]);g.closePath();g.fill();g.fillStyle="#fff";g.beginPath();g.arc(q[0],q[1]-R,R*.4,0,7);g.fill()});
+  }
+
+  function paint(){drawSea(null);drawTrail()}
+  setLang(start);
+  addEventListener("resize",paint);
+  try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",paint)}catch(e){}
+  if(!still)setTimeout(function(){requestAnimationFrame(tick)},500);
+
+  /* Plusi: a new sum every few seconds */
+  var sums=[[7,8],[6,9],[12,5],[9,4],[8,8]],n=0;
+  if(!still)setInterval(function(){n=(n+1)%sums.length;s1.textContent=sums[n][0];s2.textContent=sums[n][1];s3.textContent=sums[n][0]+sums[n][1]},2800);
+})();
+</script>
+
+</body>
+</html>
